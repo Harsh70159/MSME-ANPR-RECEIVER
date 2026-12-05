@@ -1,0 +1,38 @@
+# Test profile — used by AnprApplicationTests
+anpr:
+  default-camera: "Test Cam - 1"
+  payload-save-path: target/test_payload.json
+  validation:
+    wait:
+      seconds: 2
+  image:
+    save:
+      path: target/test_images/
+  vehicle-records:
+    path: target/test_vehicle_records/
+  camera-events:
+    json-folder: target/test_camera_events/event_json
+    image-folder: target/test_camera_events/event_images
+    default-camera-ip: 192.168.1.54
+    plate-cooldown-seconds: 60
+    noplate-cooldown-seconds: 20
+    freshness-seconds: 15
+    save-raw-json: true      # cloud application.yml turns these off; tests check the files
+    save-event-image: true
+  central-sync:
+    enabled: false   # individual tests turn this on + mock RestTemplate where needed
+    url: http://localhost/unused
+  svg:
+    enabled: false   # CameraEventFlowTest does not call a real SVG
+  plant:
+    default-code: TESTPLANT
+    default-stage: NA
+    cameras:
+      "[192.168.1.54]":
+        plant-code: UCC
+        stage: YARD_IN
+
+# tests never talk to Eureka
+eureka:
+  client:
+    enabled: false

@@ -1,0 +1,43 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  ANPR Camera Receiver — COMMON settings (all environments)
+#
+#  Which environment runs is chosen by spring.profiles.active below:
+#    local  → application-local.yml  (laptop: port 9999, SVG localhost:8081, Eureka localhost:8761)
+#    cloud  → application-cloud.yml  (Azure:  port 80,   SVG amzmsmed07,     Eureka amzmsmed01)
+#    dev    → application-dev.yml    (old dev settings)
+#
+#  Azure: set App Setting  SPRING_PROFILES_ACTIVE = cloud
+#         (it overrides the value below, so the same jar works on laptop and Azure)
+# ═══════════════════════════════════════════════════════════════════════
+
+spring:
+  application:
+    name: anpr-camera-receiver          # name shown in Eureka / used by gateway lb://anpr-camera-receiver
+  profiles:
+    active: cloud                       # laptop default; change to "cloud" or use SPRING_PROFILES_ACTIVE
+
+anpr:
+  # SVG login (same in local and cloud)
+  svg:
+    enabled: true
+    username: amazin
+    password: "TE@M-W@RK"
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.anpr: INFO
+    org.springframework: WARN
+    com.netflix.discovery: WARN

@@ -1,0 +1,42 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  ANPR Camera Receiver — LOCAL (laptop)        profile: local
+#
+#  CP Plus camera → ITSAPI page:
+#    Platform Server : <laptop IP from ipconfig, e.g. 172.168.1.57>   Port: 9999
+#    Device ID       : the camera's own IP, e.g. 172.168.1.245  (= devicemaster.ip_address)
+#  Postman: http://localhost:9999/...  (or gateway http://localhost:8085/...)
+#           + header X-Camera-IP: 172.168.1.245
+# ═══════════════════════════════════════════════════════════════════════
+
+server:
+  port: 9999
+
+anpr:
+  # keep raw camera JSON + image on the laptop for checking
+  camera-events:
+    save-raw-json: true
+    save-event-image: true
+
+  # SVG running locally on port 8081
+  svg:
+    base-url: http://localhost:8081
+
+  # local record + image folder (Windows)
+  vehicle-records:
+    path: C:/anpr_vehicle_records/
+
+# local Eureka (same as local SVG).  No local Eureka?  set eureka.client.enabled: false
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    instance-id: localhost:anpr-camera-receiver:9999
+    non-secure-port-enabled: true
+    non-secure-port: 9999
+    secure-port-enabled: false
+    status-page-url: http://localhost:9999/actuator/info
+    health-check-url: http://localhost:9999/actuator/health
+    home-page-url: http://localhost:9999/

@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  ANPR Camera Receiver — CLOUD (Azure App Service amzmsmed010)   profile: cloud
+#
+#  CP Plus camera → ITSAPI page:
+#    Platform Server : amzmsmed010.azurewebsites.net   Port: 80
+#    Device ID       : the camera's own IP, e.g. 172.168.1.245  (= devicemaster.ip_address)
+#    Authentication  : OFF
+# ═══════════════════════════════════════════════════════════════════════
+
+server:
+  port: 80
+
+anpr:
+  # no extra copies of raw camera JSON / images on disk
+  camera-events:
+    save-raw-json: false
+    save-event-image: false
+
+  # SVG (cloud): camera IP → devicemaster → /api/yardIn, /api/gateIn, ... (trip)
+  svg:
+    base-url: https://amzmsmed07.azurewebsites.net
+
+eureka:
+  client:
+    enabled: true
+    service-url:
+      defaultZone: https://amzmsmed01.azurewebsites.net/eureka/
+  instance:
+    hostname: amzmsmed010.azurewebsites.net          # ".azurewebsites.net" only ONCE
+    instance-id: amzmsmed010.azurewebsites.net:anpr-camera-receiver:443
+    non-secure-port-enabled: false
+    secure-port-enabled: true
+    secure-port: 443
+    status-page-url: https://amzmsmed010.azurewebsites.net/actuator/info
+    health-check-url: https://amzmsmed010.azurewebsites.net/actuator/health
+    home-page-url: https://amzmsmed010.azurewebsites.net/
